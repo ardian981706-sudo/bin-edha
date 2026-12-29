@@ -20,6 +20,7 @@
     .brand-icon { width: 36px; height: 36px; border-radius: 10px; border: 1px solid var(--gold); background: var(--gold-soft); color: var(--gold); display: grid; place-items: center; }
     .search-box { max-width: 460px; width: 100%; justify-self: center; }
     .search-box input { width: 100%; padding: 10px 14px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font-size: 0.9rem; outline: none; }
+    .search-box input:focus-visible, button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
     .cart-btn { background: var(--gold); color: var(--dark); border: 0; border-radius: 999px; padding: 10px 16px; font-weight: 800; font-size: 0.85rem; cursor: pointer; white-space: nowrap; }
     @media (max-width: 720px) { .header-inner { grid-template-columns: 1fr auto; } .search-box { grid-column: 1 / -1; max-width: none; order: 3; } }
     .container { max-width: 1120px; margin: 0 auto; padding: 24px 18px; }
@@ -64,23 +65,28 @@
     .modal { width: min(560px, 100%); max-height: 90vh; overflow-y: auto; background: var(--paper); color: var(--dark); border-radius: 16px; padding: 20px; border: 2px solid var(--gold); }
     .drawer { width: min(420px, 100%); height: 100%; overflow-y: auto; background: var(--paper); color: var(--dark); padding: 20px; display: flex; flex-direction: column; gap: 12px; border-left: 2px solid var(--gold); }
     .head-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; }
-    .close-btn { width: 34px; height: 34px; border-radius: 8px; border: 1px solid var(--border-light); background: #f3f4f6; font-weight: 800; cursor: pointer; }
+    .close-btn { width: 34px; height: 34px; border-radius: 8px; border: 1px solid var(--border-light); background: #f3f4f6; color: var(--dark); font-weight: 800; cursor: pointer; }
     .variants { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 12px; }
     .var-btn { padding: 7px 12px; border-radius: 8px; border: 1px solid #d1d5db; background: #fff; color: var(--dark); font-size: 0.84rem; font-weight: 700; cursor: pointer; }
     .var-btn.active { border-color: var(--dark); background: var(--gold); }
     .qty-box { display: inline-flex; align-items: center; gap: 8px; margin: 8px 0 14px; }
-    .qty-box button { width: 34px; height: 34px; border-radius: 8px; border: 1px solid #d1d5db; background: #fff; font-weight: 800; cursor: pointer; }
+    .qty-box button { width: 34px; height: 34px; border-radius: 8px; border: 1px solid #d1d5db; background: #fff; color: var(--dark); font-weight: 800; cursor: pointer; }
     .cart-item { border: 1px solid var(--border-light); border-radius: 10px; padding: 10px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
     .field { width: 100%; padding: 10px 12px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 0.9rem; margin-bottom: 8px; }
+    .rules-box { border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; background: rgba(212, 175, 55, 0.08); font-size: 0.78rem; line-height: 1.5; }
+    .rules-box strong { color: var(--gold); display: block; margin-bottom: 4px; }
+    .rules-list { list-style: none; display: grid; gap: 2px; }
+    .drawer .rules-box { background: #f9fafb; border-color: var(--border-light); color: #374151; }
+    .drawer .rules-box strong { color: var(--dark); }
     footer { border-top: 1px solid var(--border); margin-top: 40px; padding: 24px 18px; color: var(--muted); font-size: 0.84rem; }
-    .footer-inner { max-width: 1120px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; }
+    .footer-inner { max-width: 1120px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 16px; }
     footer strong { color: var(--gold); }
   </style>
 </head>
 <body>
   <header class="header">
     <div class="header-inner">
-      <a class="brand" href="#">
+      <a class="brand" href="#" aria-label="Beranda BIN EDHA">
         <span class="brand-icon" aria-hidden="true">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <path d="M6 7h12l-1 13H7L6 7z" /><path d="M9 7a3 3 0 0 1 6 0" />
@@ -89,37 +95,37 @@
         <span>BIN EDHA</span>
       </a>
       <div class="search-box">
-        <input id="searchInput" type="search" placeholder="Cari produk (misal: Advance K1512, Mug, Tote)..." />
+        <input id="searchInput" type="search" aria-label="Cari produk BIN EDHA" placeholder="Cari produk (misal: Advance K1512, Mug, Tote)..." />
       </div>
-      <button class="cart-btn" id="openCartTop" type="button">Keranjang (0)</button>
+      <button class="cart-btn" id="openCartTop" type="button" aria-label="Buka keranjang belanja, 0 item">Keranjang (0)</button>
     </div>
   </header>
 
   <main class="container">
-    <section class="hero">
+    <section class="hero" aria-label="Promosi utama BIN EDHA">
       <div>
         <span class="kicker">Edisi Eksklusif · Rupiah (IDR)</span>
         <h1>Kurasi Pilihan BIN EDHA, Cepat &amp; Terarah</h1>
         <p>Etalase mandiri untuk memesan produk pilihan langsung ke WhatsApp resmi toko.</p>
         <div class="hero-actions">
           <a class="btn-gold" href="#katalog">Jelajahi Produk</a>
-          <button class="btn-outline" id="openCartHero" type="button">Lihat Keranjang</button>
+          <button class="btn-outline" id="openCartHero" type="button" aria-label="Lihat keranjang belanja">Lihat Keranjang</button>
         </div>
       </div>
       <div class="hero-card">
         <span class="tag">UNGGULAN</span>
         <div style="font-weight:900;font-size:1.1rem;margin-bottom:6px;">Speaker Portabel Advance K1512</div>
         <p style="font-size:0.86rem;color:#4b5563;margin-bottom:12px;">Siap kirim dengan konfirmasi langsung via WhatsApp toko.</p>
-        <button class="btn-dark" style="width:100%;" type="button" onclick="openDetail('advance-k1512')">Lihat Detail Produk</button>
+        <button class="btn-dark" id="heroDetailBtn" style="width:100%;" type="button" aria-label="Lihat detail Speaker Portabel Advance K1512">Lihat Detail Produk</button>
       </div>
     </section>
 
-    <section id="katalog">
+    <section id="katalog" aria-label="Katalog produk">
       <div class="section-head">
         <h2>Produk Unggulan</h2>
-        <span id="resultCount">Menampilkan produk</span>
+        <span id="resultCount" role="status" aria-live="polite">Menampilkan produk</span>
       </div>
-      <div class="cats" id="categoryBar"></div>
+      <div class="cats" id="categoryBar" role="group" aria-label="Filter kategori produk"></div>
       <div class="grid" id="productsGrid"></div>
     </section>
   </main>
@@ -127,38 +133,62 @@
   <footer>
     <div class="footer-inner">
       <div><strong>BIN EDHA</strong> — Etalase Mandiri<br />WhatsApp pemesanan: 6282266432339</div>
-      <div>Pemesanan &amp; konfirmasi stok dilayani langsung via WhatsApp.</div>
+      <div class="rules-box" aria-label="Aturan main transaksi">
+        <strong>Aturan Main Singkat</strong>
+        <ul class="rules-list">
+          <li>Metode bayar: Transfer bank / QRIS / COD (sesuai kesepakatan).</li>
+          <li>Estimasi kirim: Konfirmasi stok &amp; ongkir 1×24 jam setelah chat.</li>
+          <li>Kontak admin: WhatsApp 6282266432339.</li>
+        </ul>
+      </div>
     </div>
   </footer>
 
-  <div class="sticky-bar">
+  <div class="sticky-bar" role="region" aria-label="Ringkasan keranjang bawah">
     <div class="sticky-inner">
       <div>
         <div id="stickyCount" style="font-size:0.8rem;color:var(--muted);">0 item di keranjang</div>
         <div id="stickyTotal" style="font-weight:900;color:var(--gold);">Rp0</div>
       </div>
       <div class="sticky-actions">
-        <button class="btn-outline" id="openCartBottom" type="button">Keranjang</button>
-        <button class="btn-gold" id="checkoutWaBottom" type="button">Checkout WA</button>
+        <button class="btn-outline" id="openCartBottom" type="button" aria-label="Buka drawer keranjang">Keranjang</button>
+        <button class="btn-gold" id="checkoutWaBottom" type="button" aria-label="Checkout pesanan lewat WhatsApp">Checkout WA</button>
       </div>
     </div>
   </div>
 
   <div class="overlay" id="detailOverlay" aria-hidden="true">
-    <div class="modal" role="dialog" aria-modal="true">
-      <div class="head-row"><strong id="detailTitle" style="font-size:1.1rem;">Detail Produk</strong><button class="close-btn" id="closeDetail" type="button">✕</button></div>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+      <div class="head-row">
+        <strong id="detailTitle" style="font-size:1.1rem;">Detail Produk</strong>
+        <button class="close-btn" id="closeDetail" type="button" aria-label="Tutup detail produk">✕</button>
+      </div>
       <div id="detailBody"></div>
     </div>
   </div>
 
   <div class="overlay drawer-mode" id="cartOverlay" aria-hidden="true">
-    <aside class="drawer" role="dialog" aria-modal="true">
-      <div class="head-row"><strong style="font-size:1.05rem;">Keranjang Belanja</strong><button class="close-btn" id="closeCart" type="button">✕</button></div>
+    <aside class="drawer" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
+      <div class="head-row">
+        <strong id="cartTitle" style="font-size:1.05rem;">Keranjang Belanja</strong>
+        <button class="close-btn" id="closeCart" type="button" aria-label="Tutup keranjang belanja">✕</button>
+      </div>
       <div id="cartItems"></div>
-      <div style="border-top:1px solid var(--border-light);padding-top:10px;display:flex;justify-content:space-between;font-weight:900;"><span>Total</span><span id="cartTotal">Rp0</span></div>
-      <input class="field" id="buyerName" type="text" placeholder="Nama penerima (opsional)" />
-      <input class="field" id="buyerNote" type="text" placeholder="Alamat / catatan pengiriman (opsional)" />
-      <button class="btn-gold" id="sendCartWa" type="button" style="width:100%;padding:12px;">Kirim Pesanan via WhatsApp</button>
+      <div style="border-top:1px solid var(--border-light);padding-top:10px;display:flex;justify-content:space-between;font-weight:900;">
+        <span>Total</span>
+        <span id="cartTotal">Rp0</span>
+      </div>
+      <input class="field" id="buyerName" type="text" aria-label="Nama penerima" placeholder="Nama penerima (opsional)" />
+      <input class="field" id="buyerNote" type="text" aria-label="Alamat atau catatan pengiriman" placeholder="Alamat / catatan pengiriman (opsional)" />
+      <div class="rules-box" aria-label="Aturan main checkout">
+        <strong>Aturan Main Singkat</strong>
+        <ul class="rules-list">
+          <li>Metode bayar: Transfer / QRIS / COD sesuai konfirmasi.</li>
+          <li>Estimasi kirim: Diproses setelah cek stok &amp; ongkir.</li>
+          <li>Kontak admin: WA 6282266432339.</li>
+        </ul>
+      </div>
+      <button class="btn-gold" id="sendCartWa" type="button" style="width:100%;padding:12px;" aria-label="Kirim pesanan ke WhatsApp">Kirim Pesanan via WhatsApp</button>
     </aside>
   </div>
 
@@ -171,71 +201,376 @@
       { id: "tote-natural", name: "Tote Kanvas Natural", category: "Fashion", price: 89000, compareAt: 110000, stock: 25, variants: ["Hitam-Emas", "Natural"], image: "", bg: "#2d2618", fg: "#d4af37", desc: "Tas belanja ringan untuk aktivitas harian." },
       { id: "serum-glow", name: "Serum Glow Pagi", category: "Perawatan", price: 149000, compareAt: 179000, stock: 14, variants: ["30 ml", "50 ml"], image: "", bg: "#1b1d24", fg: "#f5f5f3", desc: "Produk perawatan kulit untuk rutinitas pagi." }
     ];
+
+    const SAFE_COLORS = new Set(["#1f232b", "#26332c", "#2d2618", "#1b1d24", "#111317", "#d4af37", "#f5f5f3"]);
+    const sanitizeColor = (val, fallback) => /^#[0-9a-fA-F]{3,6}$/.test(String(val || "")) && SAFE_COLORS.has(String(val).toLowerCase()) || /^#[0-9a-fA-F]{6}$/.test(String(val || "")) ? String(val) : fallback;
+    const sanitizeImageSrc = src => {
+      const s = String(src || "").trim();
+      if (!s) return "";
+      if (s.startsWith("./") && !s.includes("..") && !/[\s"'<>]/.test(s)) return s;
+      return "";
+    };
+    const escapeHtml = val => String(val ?? "").replace(/[&<>"']/g, ch => ({
+      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+    }[ch]));
+
     const CATEGORIES = ["Semua", ...new Set(PRODUCTS.map(p => p.category))];
-    let activeCategory = "Semua", searchQuery = "", cart = [];
-    try { const s = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"); if (Array.isArray(s)) cart = s; } catch (_) {}
+    let activeCategory = "Semua";
+    let searchQuery = "";
+    let cart = [];
+    let lastTriggerEl = null;
+    let detailState = { id: null, variantIndex: 0, qty: 1 };
+
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+      if (Array.isArray(saved)) {
+        cart = saved
+          .filter(it => it && typeof it.id === "string" && PRODUCTS.some(p => p.id === it.id))
+          .map(it => ({
+            id: it.id,
+            variant: String(it.variant || "Standar"),
+            qty: Math.max(1, Math.floor(Number(it.qty) || 1))
+          }));
+      }
+    } catch (_) {}
+
+    const getProductById = id => PRODUCTS.find(p => p.id === id);
     const formatRp = n => "Rp" + Number(n || 0).toLocaleString("id-ID");
-    const saveCart = () => { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(cart)); } catch (_) {} };
-    const renderThumb = p => `<div class="thumb ${p.image ? "" : "is-fallback"}" style="background:${p.bg};color:${p.fg};">${p.image ? `<img src="${p.image}" alt="${p.name}" loading="lazy" onerror="this.parentElement.classList.add('is-fallback')" />` : ""}<span class="fallback-label">${p.name}</span></div>`;
-    function renderCategories() { document.getElementById("categoryBar").innerHTML = CATEGORIES.map(c => `<button class="cat-btn ${c === activeCategory ? "active" : ""}" type="button" onclick="setCategory('${c}')">${c}</button>`).join(""); }
-    window.setCategory = c => { activeCategory = c; renderCategories(); renderProducts(); };
+    const saveCart = () => {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(cart.map(it => ({ id: it.id, variant: it.variant, qty: it.qty }))));
+      } catch (_) {}
+    };
+
+    function renderThumb(p) {
+      const safeSrc = sanitizeImageSrc(p.image);
+      const bg = sanitizeColor(p.bg, "#1f232b");
+      const fg = sanitizeColor(p.fg, "#d4af37");
+      const hasImg = Boolean(safeSrc);
+      return `
+        <div class="thumb ${hasImg ? "" : "is-fallback"}" style="background:${bg};color:${fg};">
+          ${hasImg ? `<img src="${escapeHtml(safeSrc)}" alt="${escapeHtml(p.name)}" loading="lazy" />` : ""}
+          <span class="fallback-label">${escapeHtml(p.name)}</span>
+        </div>
+      `;
+    }
+
+    function bindFallbackImages(root) {
+      root.querySelectorAll(".thumb img").forEach(img => {
+        const markFallback = () => {
+          const thumb = img.closest(".thumb");
+          if (thumb) thumb.classList.add("is-fallback");
+        };
+        if (img.complete && img.naturalWidth === 0) markFallback();
+        img.addEventListener("error", markFallback, { once: true });
+      });
+    }
+
+    function renderCategories() {
+      const bar = document.getElementById("categoryBar");
+      bar.innerHTML = CATEGORIES.map((cat, idx) => `
+        <button
+          class="cat-btn ${cat === activeCategory ? "active" : ""}"
+          type="button"
+          data-cat-index="${idx}"
+          aria-pressed="${cat === activeCategory}"
+          aria-label="Kategori ${escapeHtml(cat)}"
+        >${escapeHtml(cat)}</button>
+      `).join("");
+    }
+
     function renderProducts() {
       const q = searchQuery.trim().toLowerCase();
-      const filtered = PRODUCTS.filter(p => (activeCategory === "Semua" || p.category === activeCategory) && (!q || p.name.toLowerCase().includes(q) || p.category.toLowerCase().includes(q)));
+      const filtered = PRODUCTS.filter(p =>
+        (activeCategory === "Semua" || p.category === activeCategory) &&
+        (!q || p.name.toLowerCase().includes(q) || p.category.toLowerCase().includes(q))
+      );
+
       document.getElementById("resultCount").textContent = `${filtered.length} produk`;
-      document.getElementById("productsGrid").innerHTML = filtered.length ? filtered.map(p => `
-        <article class="card">${renderThumb(p)}<div class="cat-label">${p.category}</div><div class="title">${p.name}</div>
-          <div class="price-row"><span class="price">${formatRp(p.price)}</span>${p.compareAt ? `<span class="strike">${formatRp(p.compareAt)}</span>` : ""}</div>
-          <div class="stock">Stok: ${p.stock} unit</div>
-          <div class="card-actions"><button class="btn-dark" type="button" onclick="openDetail('${p.id}')">Detail</button><button class="btn-gold-sm" type="button" onclick="addToCart('${p.id}', '${p.variants[0]}', 1)">+ Keranjang</button></div>
-        </article>`).join("") : `<div style="grid-column:1/-1;background:#14161b;border:1px solid var(--border);border-radius:12px;padding:24px;text-align:center;color:var(--muted);">Produk tidak ditemukan.</div>`;
+      const grid = document.getElementById("productsGrid");
+
+      if (!filtered.length) {
+        grid.innerHTML = `<div style="grid-column:1/-1;background:#14161b;border:1px solid var(--border);border-radius:12px;padding:24px;text-align:center;color:var(--muted);">Produk tidak ditemukan.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(p => `
+        <article class="card">
+          ${renderThumb(p)}
+          <div class="cat-label">${escapeHtml(p.category)}</div>
+          <div class="title">${escapeHtml(p.name)}</div>
+          <div class="price-row">
+            <span class="price">${formatRp(p.price)}</span>
+            ${p.compareAt ? `<span class="strike">${formatRp(p.compareAt)}</span>` : ""}
+          </div>
+          <div class="stock">Stok: ${Number(p.stock || 0)} unit</div>
+          <div class="card-actions">
+            <button class="btn-dark" type="button" data-action="detail" data-product-id="${escapeHtml(p.id)}" aria-label="Detail ${escapeHtml(p.name)}">Detail</button>
+            <button class="btn-gold-sm" type="button" data-action="add-cart" data-product-id="${escapeHtml(p.id)}" aria-label="Tambah ${escapeHtml(p.name)} ke keranjang">+ Keranjang</button>
+          </div>
+        </article>
+      `).join("");
+
+      bindFallbackImages(grid);
     }
-    let detailState = { id: null, variant: "", qty: 1 };
-    window.openDetail = id => { const p = PRODUCTS.find(x => x.id === id); if (!p) return; detailState = { id: p.id, variant: p.variants[0] || "Standar", qty: 1 }; document.getElementById("detailTitle").textContent = p.name; drawDetailBody(p); document.getElementById("detailOverlay").classList.add("open"); };
+
+    function openDetail(id, triggerEl) {
+      const p = getProductById(id);
+      if (!p) return;
+      lastTriggerEl = triggerEl || document.activeElement;
+      detailState = { id: p.id, variantIndex: 0, qty: 1 };
+      document.getElementById("detailTitle").textContent = p.name;
+      drawDetailBody(p);
+      const overlay = document.getElementById("detailOverlay");
+      overlay.classList.add("open");
+      overlay.setAttribute("aria-hidden", "false");
+      document.getElementById("closeDetail").focus();
+    }
+
     function drawDetailBody(p) {
-      document.getElementById("detailBody").innerHTML = `
+      const variants = Array.isArray(p.variants) && p.variants.length ? p.variants : ["Standar"];
+      const activeVariant = variants[detailState.variantIndex] || variants[0];
+      const body = document.getElementById("detailBody");
+
+      body.innerHTML = `
         <div style="max-width:260px;margin:0 auto 14px;">${renderThumb(p)}</div>
-        <div class="price-row" style="margin-bottom:6px;"><span class="price" style="font-size:1.15rem;">${formatRp(p.price)}</span>${p.compareAt ? `<span class="strike">${formatRp(p.compareAt)}</span>` : ""}</div>
-        <div class="stock" style="margin-bottom:10px;">Kategori: ${p.category} · Stok: ${p.stock} unit</div>
-        <p style="font-size:0.9rem;color:#374151;margin-bottom:12px;">${p.desc}</p>
+        <div class="price-row" style="margin-bottom:6px;">
+          <span class="price" style="font-size:1.15rem;">${formatRp(p.price)}</span>
+          ${p.compareAt ? `<span class="strike">${formatRp(p.compareAt)}</span>` : ""}
+        </div>
+        <div class="stock" style="margin-bottom:10px;">Kategori: ${escapeHtml(p.category)} · Stok: ${Number(p.stock || 0)} unit</div>
+        <p style="font-size:0.9rem;color:#374151;margin-bottom:12px;">${escapeHtml(p.desc)}</p>
         <div style="font-size:0.84rem;font-weight:800;">Pilih Variasi:</div>
-        <div class="variants">${p.variants.map(v => `<button class="var-btn ${v === detailState.variant ? "active" : ""}" type="button" onclick="selectVariant('${p.id}', '${v}')">${v}</button>`).join("")}</div>
+        <div class="variants">
+          ${variants.map((v, idx) => `
+            <button
+              class="var-btn ${idx === detailState.variantIndex ? "active" : ""}"
+              type="button"
+              data-variant-index="${idx}"
+              aria-pressed="${idx === detailState.variantIndex}"
+              aria-label="Variasi ${escapeHtml(v)}"
+            >${escapeHtml(v)}</button>
+          `).join("")}
+        </div>
         <div style="font-size:0.84rem;font-weight:800;">Jumlah:</div>
-        <div class="qty-box"><button type="button" onclick="stepDetailQty('${p.id}', -1)">-</button><span style="min-width:28px;text-align:center;font-weight:800;">${detailState.qty}</span><button type="button" onclick="stepDetailQty('${p.id}', 1)">+</button></div>
-        <div class="card-actions"><button class="btn-dark" style="padding:12px;" type="button" onclick="addToCart('${p.id}', detailState.variant, detailState.qty); closeDetailModal();">Masukkan Keranjang</button><button class="btn-gold-sm" style="padding:12px;" type="button" onclick="buyNowWa('${p.id}', detailState.variant, detailState.qty)">Beli via WA</button></div>`;
+        <div class="qty-box">
+          <button type="button" data-qty-delta="-1" aria-label="Kurangi jumlah produk">-</button>
+          <span style="min-width:28px;text-align:center;font-weight:800;">${detailState.qty}</span>
+          <button type="button" data-qty-delta="1" aria-label="Tambah jumlah produk">+</button>
+        </div>
+        <div class="card-actions">
+          <button class="btn-dark" style="padding:12px;" type="button" data-detail-action="add-cart" aria-label="Masukkan ${escapeHtml(p.name)} variasi ${escapeHtml(activeVariant)} ke keranjang">Masukkan Keranjang</button>
+          <button class="btn-gold-sm" style="padding:12px;" type="button" data-detail-action="buy-wa" aria-label="Beli ${escapeHtml(p.name)} variasi ${escapeHtml(activeVariant)} via WhatsApp">Beli via WA</button>
+        </div>
+      `;
+
+      bindFallbackImages(body);
     }
-    window.selectVariant = (id, v) => { const p = PRODUCTS.find(x => x.id === id); if (!p) return; detailState.variant = v; drawDetailBody(p); };
-    window.stepDetailQty = (id, d) => { const p = PRODUCTS.find(x => x.id === id); if (!p) return; detailState.qty = Math.max(1, Math.min(p.stock, detailState.qty + d)); drawDetailBody(p); };
-    const closeDetailModal = () => document.getElementById("detailOverlay").classList.remove("open");
-    window.addToCart = (id, variant, qty) => { const p = PRODUCTS.find(x => x.id === id); if (!p) return; const ex = cart.find(i => i.id === id && i.variant === variant); if (ex) ex.qty += qty; else cart.push({ id: p.id, name: p.name, price: p.price, variant, qty }); saveCart(); updateCartUI(); };
-    window.changeCartItemQty = (idx, d) => { if (!cart[idx]) return; cart[idx].qty += d; if (cart[idx].qty <= 0) cart.splice(idx, 1); saveCart(); updateCartUI(); };
+
+    function closeDetailModal() {
+      const overlay = document.getElementById("detailOverlay");
+      overlay.classList.remove("open");
+      overlay.setAttribute("aria-hidden", "true");
+      if (lastTriggerEl && typeof lastTriggerEl.focus === "function") {
+        lastTriggerEl.focus();
+        lastTriggerEl = null;
+      }
+    }
+
+    function addToCart(id, variant, qty) {
+      const p = getProductById(id);
+      if (!p) return;
+      const safeVariant = String(variant || (p.variants && p.variants[0]) || "Standar");
+      const safeQty = Math.max(1, Math.floor(Number(qty) || 1));
+      const existing = cart.find(item => item.id === id && item.variant === safeVariant);
+      if (existing) existing.qty += safeQty;
+      else cart.push({ id: p.id, variant: safeVariant, qty: safeQty });
+      saveCart();
+      updateCartUI();
+    }
+
     function updateCartUI() {
-      const totalQty = cart.reduce((s, i) => s + i.qty, 0), totalPrice = cart.reduce((s, i) => s + i.qty * i.price, 0);
-      document.getElementById("openCartTop").textContent = `Keranjang (${totalQty})`;
+      const entries = cart
+        .map((it, idx) => {
+          const p = getProductById(it.id);
+          return p ? { idx, product: p, variant: it.variant, qty: it.qty } : null;
+        })
+        .filter(Boolean);
+
+      const totalQty = entries.reduce((sum, e) => sum + e.qty, 0);
+      const totalPrice = entries.reduce((sum, e) => sum + e.qty * e.product.price, 0);
+
+      const topBtn = document.getElementById("openCartTop");
+      topBtn.textContent = `Keranjang (${totalQty})`;
+      topBtn.setAttribute("aria-label", `Buka keranjang belanja, ${totalQty} item`);
+
       document.getElementById("stickyCount").textContent = `${totalQty} item di keranjang`;
       document.getElementById("stickyTotal").textContent = formatRp(totalPrice);
       document.getElementById("cartTotal").textContent = formatRp(totalPrice);
-      document.getElementById("cartItems").innerHTML = cart.length ? cart.map((it, idx) => `<div class="cart-item"><div><div style="font-weight:800;font-size:0.9rem;">${it.name}</div><div style="font-size:0.78rem;color:#6b7280;">${it.variant} · ${formatRp(it.price)}</div></div><div style="display:flex;align-items:center;gap:6px;"><button class="close-btn" type="button" onclick="changeCartItemQty(${idx}, -1)">-</button><strong style="min-width:20px;text-align:center;">${it.qty}</strong><button class="close-btn" type="button" onclick="changeCartItemQty(${idx}, 1)">+</button></div></div>`).join("") : `<p style="color:#6b7280;font-size:0.9rem;">Keranjang masih kosong.</p>`;
+
+      const list = document.getElementById("cartItems");
+      if (!entries.length) {
+        list.innerHTML = `<p style="color:#6b7280;font-size:0.9rem;">Keranjang masih kosong.</p>`;
+        return;
+      }
+
+      list.innerHTML = entries.map(e => `
+        <div class="cart-item">
+          <div>
+            <div style="font-weight:800;font-size:0.9rem;">${escapeHtml(e.product.name)}</div>
+            <div style="font-size:0.78rem;color:#6b7280;">${escapeHtml(e.variant)} · ${formatRp(e.product.price)}</div>
+          </div>
+          <div style="display:flex;align-items:center;gap:6px;">
+            <button class="close-btn" type="button" data-cart-index="${e.idx}" data-delta="-1" aria-label="Kurangi jumlah ${escapeHtml(e.product.name)}">-</button>
+            <strong style="min-width:20px;text-align:center;">${e.qty}</strong>
+            <button class="close-btn" type="button" data-cart-index="${e.idx}" data-delta="1" aria-label="Tambah jumlah ${escapeHtml(e.product.name)}">+</button>
+          </div>
+        </div>
+      `).join("");
     }
-    const openWhatsApp = msg => window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank", "noopener,noreferrer");
-    window.buyNowWa = (id, variant, qty) => { const p = PRODUCTS.find(x => x.id === id); if (!p) return; openWhatsApp(`Halo BIN EDHA, saya ingin pesan:\n- ${p.name} [${variant}] x${qty} = ${formatRp(p.price * qty)}`); };
+
+    function openWhatsApp(message) {
+      const url = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(message)}`;
+      window.open(url, "_blank", "noopener,noreferrer");
+    }
+
+    function buyNowWa(id, variant, qty) {
+      const p = getProductById(id);
+      if (!p) return;
+      const safeQty = Math.max(1, Math.floor(Number(qty) || 1));
+      openWhatsApp(`Halo BIN EDHA, saya ingin pesan:\n- ${p.name} [${variant}] x${safeQty} = ${formatRp(p.price * safeQty)}`);
+    }
+
     function checkoutCartWa() {
-      if (!cart.length) { openCartDrawer(); return; }
-      const total = cart.reduce((s, i) => s + i.qty * i.price, 0), name = document.getElementById("buyerName").value.trim(), note = document.getElementById("buyerNote").value.trim();
-      let msg = `Halo BIN EDHA, ringkasan pesanan saya:\n${cart.map(i => `- ${i.name} [${i.variant}] x${i.qty} = ${formatRp(i.price * i.qty)}`).join("\n")}\nTotal: ${formatRp(total)}`;
-      if (name) msg += `\nNama: ${name}`; if (note) msg += `\nCatatan/Alamat: ${note}`; openWhatsApp(msg);
+      const entries = cart
+        .map(it => {
+          const p = getProductById(it.id);
+          return p ? { product: p, variant: it.variant, qty: it.qty } : null;
+        })
+        .filter(Boolean);
+
+      if (!entries.length) {
+        openCartDrawer();
+        return;
+      }
+
+      const total = entries.reduce((sum, e) => sum + e.qty * e.product.price, 0);
+      const name = document.getElementById("buyerName").value.trim();
+      const note = document.getElementById("buyerNote").value.trim();
+      const lines = entries.map(e => `- ${e.product.name} [${e.variant}] x${e.qty} = ${formatRp(e.qty * e.product.price)}`);
+      let msg = `Halo BIN EDHA, ringkasan pesanan saya:\n${lines.join("\n")}\nTotal: ${formatRp(total)}`;
+      if (name) msg += `\nNama: ${name}`;
+      if (note) msg += `\nCatatan/Alamat: ${note}`;
+      openWhatsApp(msg);
     }
-    const openCartDrawer = () => document.getElementById("cartOverlay").classList.add("open");
-    const closeCartDrawer = () => document.getElementById("cartOverlay").classList.remove("open");
-    document.getElementById("searchInput").addEventListener("input", e => { searchQuery = e.target.value; renderProducts(); });
-    ["openCartTop", "openCartHero", "openCartBottom"].forEach(id => document.getElementById(id).addEventListener("click", openCartDrawer));
+
+    function openCartDrawer(triggerEl) {
+      lastTriggerEl = triggerEl || document.activeElement;
+      const overlay = document.getElementById("cartOverlay");
+      overlay.classList.add("open");
+      overlay.setAttribute("aria-hidden", "false");
+      document.getElementById("closeCart").focus();
+    }
+
+    function closeCartDrawer() {
+      const overlay = document.getElementById("cartOverlay");
+      overlay.classList.remove("open");
+      overlay.setAttribute("aria-hidden", "true");
+      if (lastTriggerEl && typeof lastTriggerEl.focus === "function") {
+        lastTriggerEl.focus();
+        lastTriggerEl = null;
+      }
+    }
+
+    document.getElementById("searchInput").addEventListener("input", e => {
+      searchQuery = e.target.value;
+      renderProducts();
+    });
+
+    document.getElementById("categoryBar").addEventListener("click", e => {
+      const btn = e.target.closest("[data-cat-index]");
+      if (!btn) return;
+      const idx = Number(btn.dataset.catIndex);
+      if (Number.isInteger(idx) && CATEGORIES[idx] !== undefined) {
+        activeCategory = CATEGORIES[idx];
+        renderCategories();
+        renderProducts();
+      }
+    });
+
+    document.getElementById("productsGrid").addEventListener("click", e => {
+      const btn = e.target.closest("button[data-action][data-product-id]");
+      if (!btn) return;
+      const p = getProductById(btn.dataset.productId);
+      if (!p) return;
+      if (btn.dataset.action === "detail") openDetail(p.id, btn);
+      if (btn.dataset.action === "add-cart") addToCart(p.id, (p.variants && p.variants[0]) || "Standar", 1);
+    });
+
+    document.getElementById("detailBody").addEventListener("click", e => {
+      const p = getProductById(detailState.id);
+      if (!p) return;
+      const varBtn = e.target.closest("[data-variant-index]");
+      if (varBtn) {
+        detailState.variantIndex = Number(varBtn.dataset.variantIndex) || 0;
+        drawDetailBody(p);
+        return;
+      }
+      const qtyBtn = e.target.closest("[data-qty-delta]");
+      if (qtyBtn) {
+        const delta = Number(qtyBtn.dataset.qtyDelta) || 0;
+        detailState.qty = Math.max(1, Math.min(Number(p.stock || 99), detailState.qty + delta));
+        drawDetailBody(p);
+        return;
+      }
+      const actBtn = e.target.closest("[data-detail-action]");
+      if (!actBtn) return;
+      const variants = Array.isArray(p.variants) && p.variants.length ? p.variants : ["Standar"];
+      const activeVariant = variants[detailState.variantIndex] || variants[0];
+      if (actBtn.dataset.detailAction === "add-cart") {
+        addToCart(p.id, activeVariant, detailState.qty);
+        closeDetailModal();
+      } else if (actBtn.dataset.detailAction === "buy-wa") {
+        buyNowWa(p.id, activeVariant, detailState.qty);
+      }
+    });
+
+    document.getElementById("cartItems").addEventListener("click", e => {
+      const btn = e.target.closest("button[data-cart-index][data-delta]");
+      if (!btn) return;
+      const idx = Number(btn.dataset.cartIndex);
+      const delta = Number(btn.dataset.delta) || 0;
+      if (!cart[idx]) return;
+      cart[idx].qty += delta;
+      if (cart[idx].qty <= 0) cart.splice(idx, 1);
+      saveCart();
+      updateCartUI();
+    });
+
+    document.getElementById("heroDetailBtn").addEventListener("click", e => openDetail("advance-k1512", e.currentTarget));
+    ["openCartTop", "openCartHero", "openCartBottom"].forEach(id => {
+      document.getElementById(id).addEventListener("click", e => openCartDrawer(e.currentTarget));
+    });
     document.getElementById("closeCart").addEventListener("click", closeCartDrawer);
     document.getElementById("closeDetail").addEventListener("click", closeDetailModal);
     document.getElementById("checkoutWaBottom").addEventListener("click", checkoutCartWa);
     document.getElementById("sendCartWa").addEventListener("click", checkoutCartWa);
-    document.getElementById("detailOverlay").addEventListener("click", e => { if (e.target === e.currentTarget) closeDetailModal(); });
-    document.getElementById("cartOverlay").addEventListener("click", e => { if (e.target === e.currentTarget) closeCartDrawer(); });
-    renderCategories(); renderProducts(); updateCartUI();
+
+    document.getElementById("detailOverlay").addEventListener("click", e => {
+      if (e.target === e.currentTarget) closeDetailModal();
+    });
+    document.getElementById("cartOverlay").addEventListener("click", e => {
+      if (e.target === e.currentTarget) closeCartDrawer();
+    });
+    document.addEventListener("keydown", e => {
+      if (e.key !== "Escape") return;
+      if (document.getElementById("detailOverlay").classList.contains("open")) closeDetailModal();
+      else if (document.getElementById("cartOverlay").classList.contains("open")) closeCartDrawer();
+    });
+
+    renderCategories();
+    renderProducts();
+    updateCartUI();
   </script>
 </body>
 </html>
