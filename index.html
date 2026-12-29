@@ -1,82 +1,60 @@
-<script>
-  const WA_NUMBER = "6282266432339";
-  const STORAGE_KEY = "bin_edha_cart_v1";
-
-  const PRODUCTS = [
-    { id: "mug-sage", name: "Mug Keramik Sage", price: 129000, meta: "Kurasi unggulan", image: "./advance-k1512.jpg" },
-    { id: "tote-natural", name: "Tote Kanvas Natural", price: 89000, meta: "Kurasi unggulan", image: "./advance-k1512.jpg" },
-    { id: "serum-glow", name: "Serum Glow Pagi", price: 149000, meta: "Kurasi unggulan", image: "./advance-k1512.jpg" },
-    { id: "advance-k1512", name: "Speaker Portabel Advance K1512", price: 1100000, meta: "Stok: 10 unit", image: "./advance-k1512.jpg" }
-  ];
-
-  let cart = {};
-  try { cart = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}") || {}; } catch (_) { cart = {}; }
-  const qtyDraft = Object.fromEntries(PRODUCTS.map(p => [p.id, 1]));
-  const formatRp = n => "Rp" + Number(n || 0).toLocaleString("id-ID");
-  const saveCart = () => { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(cart)); } catch (_) {} };
-
-  const heroImg = document.getElementById("heroImg");
-  if (heroImg) { heroImg.src = "./advance-k1512.jpg"; }
-
-  document.getElementById("productsGrid").innerHTML = PRODUCTS.map(p => `
-    <article class="p-card">
-      <div class="p-thumb"><img src="${p.image}" alt="${p.name}" loading="lazy" /></div>
-      <div class="p-title">${p.name}</div>
-      <div class="p-price">${formatRp(p.price)}</div>
-      <div class="p-meta">${p.meta}</div>
-      <div class="qty-row">
-        <button class="qty-btn" type="button" onclick="changeDraft('${p.id}', -1)">-</button>
-        <span class="qty-val" id="draft-${p.id}">${qtyDraft[p.id]}</span>
-        <button class="qty-btn" type="button" onclick="changeDraft('${p.id}', 1)">+</button>
-        <button class="add-btn" type="button" onclick="addToCart('${p.id}')">+ Keranjang</button>
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Toko Bin Edha</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 0; background: #f6f7f4; color: #141816; }
+    header { background: #fff; border-bottom: 1px solid #e3e6e4; padding: 14px 20px; font-weight: 800; }
+    .wrap { max-width: 1040px; margin: 0 auto; padding: 24px 20px; }
+    .hero { background: #ece8df; border-radius: 12px; padding: 24px; display: grid; gap: 16px; margin-bottom: 24px; }
+    .hero img { width: 100%; max-height: 320px; object-fit: cover; border-radius: 10px; background: #ddd; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+    .card { background: #fff; border: 1px solid #e3e6e4; border-radius: 12px; padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+    .card img { width: 100%; aspect-ratio: 1/1; object-fit: cover; border-radius: 8px; background: #ece8df; }
+    .price { color: #2c623d; font-weight: 800; }
+    .btn { display: block; text-align: center; background: #141816; color: #fff; text-decoration: none; padding: 10px; border-radius: 999px; font-weight: 700; margin-top: auto; }
+  </style>
+</head>
+<body>
+  <header>TOKO BIN EDHA</header>
+  <div class="wrap">
+    <section class="hero">
+      <div>
+        <h1 style="margin:0 0 8px;">Pilihan Harian Toko Bin Edha</h1>
+        <p style="margin:0;color:#5c6660;">Pemesanan langsung via WhatsApp 6282266432339.</p>
       </div>
-      <button class="wa-btn" type="button" onclick="buyDirectWa('${p.id}')">Beli via WhatsApp</button>
-    </article>
-  `).join("");
+      <img src="./advance-k1512.jpg" alt="Toko Bin Edha" />
+    </section>
 
-  window.changeDraft = (id, d) => { qtyDraft[id] = Math.max(1, (qtyDraft[id] || 1) + d); document.getElementById("draft-" + id).textContent = qtyDraft[id]; };
-  window.addToCart = id => { cart[id] = (cart[id] || 0) + (qtyDraft[id] || 1); saveCart(); updateCartUI(); };
-  window.changeCartQty = (id, d) => { const n = (cart[id] || 0) + d; if (n <= 0) delete cart[id]; else cart[id] = n; saveCart(); updateCartUI(); };
-
-  function getCartSummary() {
-    let count = 0, total = 0; const items = [];
-    for (const p of PRODUCTS) { const q = cart[p.id] || 0; if (q > 0) { count += q; total += q * p.price; items.push({ ...p, qty: q }); } }
-    return { count, total, items };
-  }
-
-  function updateCartUI() {
-    const { count, total, items } = getCartSummary();
-    document.getElementById("openCartTop").textContent = `Keranjang (${count})`;
-    document.getElementById("stickyCount").textContent = `${count} unit di keranjang`;
-    document.getElementById("stickyTotal").textContent = formatRp(total);
-    document.getElementById("drawerTotal").textContent = formatRp(total);
-    document.getElementById("drawerItems").innerHTML = items.length
-      ? items.map(it => `<div class="drawer-item"><div><div style="font-weight:700;font-size:0.9rem;">${it.name}</div><div style="color:var(--muted);font-size:0.8rem;">${formatRp(it.price)} × ${it.qty}</div></div><div style="display:flex;gap:6px;align-items:center;"><button class="qty-btn" type="button" onclick="changeCartQty('${it.id}', -1)">-</button><span style="font-weight:700;">${it.qty}</span><button class="qty-btn" type="button" onclick="changeCartQty('${it.id}', 1)">+</button></div></div>`).join("")
-      : `<p style="color:var(--muted);font-size:0.9rem;">Keranjang masih kosong.</p>`;
-  }
-
-  const openWa = text => window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(text)}`, "_blank", "noopener,noreferrer");
-  window.buyDirectWa = id => { const p = PRODUCTS.find(x => x.id === id); if (!p) return; const q = qtyDraft[id] || 1; openWa(`Halo Toko Bin Edha, saya mau pesan:\n- ${p.name} (${q}x) = ${formatRp(p.price * q)}`); };
-
-  function checkoutCartWa() {
-    const { items, total } = getCartSummary();
-    if (!items.length) { openDrawer(); return; }
-    const name = document.getElementById("buyerName").value.trim();
-    const addr = document.getElementById("buyerAddress").value.trim();
-    let msg = `Halo Toko Bin Edha, saya mau checkout:\n${items.map(it => `- ${it.name} (${it.qty}x) = ${formatRp(it.price * it.qty)}`).join("\n")}\nTotal: ${formatRp(total)}`;
-    if (name) msg += `\nNama: ${name}`;
-    if (addr) msg += `\nAlamat/Catatan: ${addr}`;
-    openWa(msg);
-  }
-
-  const backdrop = document.getElementById("drawerBackdrop");
-  const openDrawer = () => backdrop.classList.add("open");
-  const closeDrawer = () => backdrop.classList.remove("open");
-  document.getElementById("openCartTop").addEventListener("click", openDrawer);
-  document.getElementById("openCartBottom").addEventListener("click", openDrawer);
-  document.getElementById("closeDrawer").addEventListener("click", closeDrawer);
-  backdrop.addEventListener("click", e => { if (e.target === backdrop) closeDrawer(); });
-  document.getElementById("checkoutWaBottom").addEventListener("click", checkoutCartWa);
-  document.getElementById("drawerWaBtn").addEventListener("click", checkoutCartWa);
-  updateCartUI();
-</script>
+    <h2 style="margin:0 0 14px;">Produk Unggulan</h2>
+    <div class="grid">
+      <article class="card">
+        <img src="./advance-k1512.jpg" alt="Speaker Portabel Advance K1512" />
+        <strong>Speaker Portabel Advance K1512</strong>
+        <div class="price">Rp1.100.000</div>
+        <a class="btn" href="https://wa.me/6282266432339?text=Halo%20Toko%20Bin%20Edha%2C%20saya%20mau%20pesan%20Speaker%20Portabel%20Advance%20K1512">Beli via WhatsApp</a>
+      </article>
+      <article class="card">
+        <img src="./advance-k1512.jpg" alt="Mug Keramik Sage" />
+        <strong>Mug Keramik Sage</strong>
+        <div class="price">Rp129.000</div>
+        <a class="btn" href="https://wa.me/6282266432339?text=Halo%20Toko%20Bin%20Edha%2C%20saya%20mau%20pesan%20Mug%20Keramik%20Sage">Beli via WhatsApp</a>
+      </article>
+      <article class="card">
+        <img src="./advance-k1512.jpg" alt="Tote Kanvas Natural" />
+        <strong>Tote Kanvas Natural</strong>
+        <div class="price">Rp89.000</div>
+        <a class="btn" href="https://wa.me/6282266432339?text=Halo%20Toko%20Bin%20Edha%2C%20saya%20mau%20pesan%20Tote%20Kanvas%20Natural">Beli via WhatsApp</a>
+      </article>
+      <article class="card">
+        <img src="./advance-k1512.jpg" alt="Serum Glow Pagi" />
+        <strong>Serum Glow Pagi</strong>
+        <div class="price">Rp149.000</div>
+        <a class="btn" href="https://wa.me/6282266432339?text=Halo%20Toko%20Bin%20Edha%2C%20saya%20mau%20pesan%20Serum%20Glow%20Pagi">Beli via WhatsApp</a>
+      </article>
+    </div>
+  </div>
+</body>
+</html>
